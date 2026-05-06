@@ -1,0 +1,88 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Fix Your Grammar!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">Fix Your Grammar!</div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup-btn">Sign Up</a>
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <h1>Learn English Through Practice & Community</h1>
+
+    <p class="intro">
+        Fix Your Grammar! is a learning platform where students can ask questions,
+        practise grammar exercises, join discussions, and improve English skills through interactive learning.
+    </p>
+
+    <h2 class="tagline">Improve • Learn • Apply</h2>
+
+</section>
+
+<div class="layout">
+
+    <!-- LEFT: SEARCH -->
+    <div class="side">
+
+        <div class="search-box">
+
+            <input type="text" id="searchInput" placeholder="Search posts...">
+
+            <div class="filters">
+                <button onclick="filterPosts('all')">All</button>
+                <button onclick="filterPosts('grammar')">Grammar</button>
+                <button onclick="filterPosts('writing')">Writing</button>
+                <button onclick="filterPosts('speaking')">Speaking</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="feed">
+
+        <div class="create-post">
+
+            <h3>Send Question</h3>
+
+            <textarea id="postInput" placeholder="Ask a grammar question or share a tip..."></textarea>
+
+            <button id="postBtn">Post</button>
+
+        </div>
+
+        <div id="feed"></div>
+
+    </div>
+
+    <!-- RIGHT: QUICK THOUGHTS -->
+    <div class="sidebar">
+
+        <h3>Quick Practice</h3>
+
+        <p>Write short grammar sentences or practice English daily.</p>
+
+        <textarea id="quickInput" placeholder="Write a sentence..."></textarea>
+        <button id="quickBtn">Post</button>
+
+        <div id="quickFeed"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
