@@ -1,0 +1,287 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Overview</title>
+
+  <link rel="stylesheet" href="admin.style.css">
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Admin Overview</h1>
+    <aside class="sidebar">
+  <div class="sidebar-header">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <h2>Admin Panel</h2>
+  </div>
+  <ul class="sidebar-menu">
+    <li><a href="#overview"><i class="fas fa-home"></i> Overview</a></li>
+    <li><a href="#users"><i class="fas fa-users"></i> Users</a></li>
+    <li><a href="#posts"><i class="fas fa-file-alt"></i> Posts</a></li>
+    <li><a href="#comments"><i class="fas fa-comments"></i> Comments</a></li>
+    <li><a href="#reports"><i class="fas fa-flag"></i> Reports</a></li>
+  </ul>
+</aside>
+
+  <div class="main-content">
+    <section id="overview" class="active">
+    <header>
+      <h1>Dashboard Overview</h1>
+       <div class="cards">
+    <div class="card">5 Total Users</div>
+    <div class="card">3 Active Users</div>
+    <div class="card">1 Suspended User</div>
+    <div class="card">4 Total Posts</div>
+    <div class="card">1 Flagged Post</div>
+    <div class="card">3 Pending Reports</div>
+    <div class="card">1 Active Competition</div>
+    <div class="card">1 Speaking Report</div>
+  </div>
+</section>
+
+<!-- Users Section -->
+    <section id="users">
+      <h2>User Management</h2>
+      <table class="moderation-table">
+    <thead>
+      <tr>
+        <th>USER</th>
+        <th>STATUS</th>
+        <th>VIEW PROFILE</th>
+        <th>ACTIONS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>evan_new</td><td>Deactivated</td>
+        <td class="actions">
+          <div class="btn-group">
+            <td><button onclick="viewProfile('evan_new','evan@example.com','Deactivated','0','Apr 20, 2026')">View</button></div></td>
+           <td><button onclick="activateUser('evan_new')">Activate</button></td>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>diana_pro</td><td>Active</td>
+        <td class="actions">
+          <div class="btn-group">
+            <button onclick="viewProfile('diana_pro','diana@example.com','Active','0','Apr 20, 2026')">View</button>
+            <button onclick="suspendUser('diana_pro')">Suspend</button>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>charlie_dev</td><td>Suspended</td>
+        <td class="actions">
+          <div class="btn-group">
+            <button onclick="viewProfile('charlie_dev','charlie@example.com','Suspended','3','Apr 20, 2026')">View</button>
+            <button onclick="activateUser('charlie_dev')">Activate</button>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>bob_speaker</td><td>Active</td>
+        <td class="actions">
+          <div class="btn-group">
+            <button onclick="viewProfile('bob_speaker','bob@example.com','Active','0','Apr 20, 2026')">View</button>
+            <button onclick="suspendUser('bob_speaker')">Suspend</button>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>alice_learner</td><td>Active</td>
+        <td class="actions">
+          <div class="btn-group">
+            <button onclick="viewProfile('alice_learner','alice@example.com','Active','0','Apr 20, 2026')">View</button>
+            <button onclick="suspendUser('alice_learner')">Suspend</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- posts Section -->
+<section id="posts">
+  <h2>Posts Moderation</h2>
+  <table class="moderation-table">
+    <thead>
+      <tr>
+        <th>TITLE</th>
+        <th>AUTHOR</th>
+        <th>STATUS</th>
+        <th>FLAG REASON</th>
+        <th>CREATED POST</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Weekly Speaking Challenge</td>
+        <td>diana_pro</td>
+        <td><span class="status active">Active</span></td>
+        <td>—</td>
+        <td>Apr 20, 2026</td>
+      </tr>
+      <tr>
+        <td>Inappropriate Content Post</td>
+        <td>charlie_dev</td>
+        <td><span class="status flagged">Flagged</span></td>
+        <td>Inappropriate content</td>
+        <td>Apr 20, 2026</td>
+      </tr>
+      <tr>
+        <td>Tips for Pronunciation</td>
+        <td>bob_speaker</td>
+        <td><span class="status active">Active</span></td>
+        <td>—</td>
+        <td>Apr 20, 2026</td>
+        <td>
+      </tr>
+      <tr>
+        <td>My First Language Exchange</td>
+        <td>alice_learner</td>
+        <td><span class="status active">Active</span></td>
+        <td>—</td>
+        <td>Apr 20, 2026</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- comments Section -->
+<section id="comments">
+  <h2>Comments Moderation</h2>
+
+  <h3>3 comment(s)</h3>
+
+  <table class="moderation-table">
+    <thead>
+      <tr>
+        <th>COMMENT</th>
+        <th>AUTHOR</th>
+        <th>POST</th>
+        <th>STATUS</th>
+        <th>ACTIONS</th>
+        <th>CREATED POST</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Spam comment with bad words</td>
+        <td>diana_pro</td>
+        <td>Inappropriate Content Post</td>
+        <td><span class="status flagged">Flagged</span></td>
+        <td>Inappropriate language</td>
+        <td>Apr 20, 2026</td>
+      </tr>
+      <tr>
+<td>Very helpful tips, thank you!</td>
+        <td>alice_learner</td>
+        <td>Tips for Pronunciation</td>
+        <td><span class="status active">Active</span></td>
+        <td>—</td>
+        <td>Apr 20, 2026</td>
+      </tr>
+      <tr>
+        <td>Great post! I would love to join</td>
+        <td>bob_speaker</td>
+        <td>My First Language Exchange</td>
+        <td><span class="status active">Active</span></td>
+        <td>—</td>
+        <td>Apr 20, 2026</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+    <section id="reports">
+      <h2>Reports</h2>
+      <p> Review and handle all user-submitted reports.</p>
+
+      <table class="moderation-table">
+        <thead>
+          <tr>
+            <th>REPORT ID</th>
+            <th>REPORTED USER</th>
+            <th>DESCRIPTION</th>
+            <th>STATUS<th></th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>alice_learner</td>
+            <td>charlie_dev</td>
+            <td>User was rude during a conversation</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <div class="btn-group">
+                <button onclick="viewReport('alice_learner','charlie_dev','User was rude during a conversation')">Dismiss</button>
+                <button onclick="resolveReport('alice_learner')">Resolve</button>
+              </div>
+            </td>
+            </tr>
+          <tr>
+            <td>diana_pro</td>
+            <td>-</td>
+            <td>This post is a spam</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <div class="btn-group">
+                <button onclick="viewReport('diana_pro','-','This post is a spam')">Dismiss</button>
+                <button onclick="resolveReport('diana_pro')">Resolve</button>
+              </div>
+            </td>
+           </tr>
+          <tr>
+            <td>alice_learner</td>
+            <td>charlie_dev</td>
+            <td>Harassed another user in comments.</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>
+              <div class="btn-group">
+                <button onclick="viewReport('alice_learner','charlie_dev','Harassed another user in comments.')">Dismiss</button>
+                <button onclick="resolveReport('alice_learner')">Resolve</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <div id="resolveModal" class="modal">
+  <div class="modal-content">
+    <h3>Resolve Report</h3>
+    <p>Mark this report as resolved?</p>
+    <div class="modal-actions">
+      <button id="cancelResolve" class="cancel-btn">Cancel</button>
+      <button id="confirmResolve" class="confirm-btn">Resolve</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3>User Profile</h3>
+    <p><strong>Username:</strong> <span id="profile-username"></span></p>
+    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+    <p><strong>Status:</strong> <span id="profile-status"></span></p>
+    <p><strong>Violations:</strong> <span id="profile-violations"></span></p>
+    <p><strong>Joined:</strong> <span id="profile-joined"></span></p>
+  </div>
+
+    <footer>
+      <p>© 2020 Admin Panel</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>

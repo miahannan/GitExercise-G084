@@ -56,11 +56,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <form action="login.php" method="POST">
         <input type="email" name="email" placeholder="Email" required>
         <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Login</button>``
+        <button type="submit">Login</button>
     </form>
     <p class="switch-text">
     <strong>Admin access:</strong>
-    <a href="admin_login.php">Login here</a>
+    <a href="index.html">Here</a>
     </p>
     <p class="switch-text">
         Don't have an account?
